@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 기분 온도계</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🌡️ 오늘의 기분 온도계</h1>
+    <p class="subtitle">오늘 기분은 어느 정도인가요? (1: 매우 나쁨, 5: 매우 좋음)</p>
+
+    <!-- ✅ 감정 예시 팝업 열기 버튼 -->
+    <button id="open-emotions" class="secondary" type="button">감정 예시 보기</button>
+
+    <div class="input-group">
+      <!-- ✅ 이름 필수로 변경 -->
+      <input id="name" type="text" placeholder="이름 (필수)" />
+      <input id="keywords" type="text" placeholder="오늘의 키워드 (예: 피곤, 설렘 등)" />
+    </div>
+
+    <div class="levels">
+      <button class="level-btn" data-level="1">1 (매우 나쁨)</button>
+      <button class="level-btn" data-level="2">2</button>
+      <button class="level-btn" data-level="3">3</button>
+      <button class="level-btn" data-level="4">4</button>
+      <button class="level-btn" data-level="5">5 (매우 좋음)</button>
+    </div>
+
+    <button id="submit-btn" class="submit" type="button">제출하기</button>
+
+    <!-- 온도계 -->
+    <section class="thermo-section">
+      <h2>오늘 우리 반 기분</h2>
+
+      <div class="thermo-bar">
+        <div class="thermo-tube">
+          <div class="thermo-fill" id="thermo-fill"></div>
+        </div>
+        <div class="thermo-bulb"></div>
+      </div>
+
+      <p class="avg-level">오늘 응답 수: <span id="count">0</span>명</p>
+      <p class="avg-level">오늘 평균 기분: <span id="avg">0.0</span>점</p>
+      <p id="status-text" class="status-text">아직 오늘 기록이 없습니다.</p>
+      <!-- ✅ "오늘의 첫 체크인..." 문장 제거: mission-text 요소 자체 삭제 -->
+
+      <h2 class="log-title">📝 오늘의 최근 응답</h2>
+      <ul id="emotion-log" class="emotion-log"></ul>
+    </section>
+
+    <!-- 워드 클라우드 -->
+    <section class="wordcloud-section">
+      <h2>☁️ 오늘의 키워드 워드 클라우드</h2>
+      <p class="subtitle">오늘 많이 나온 단어일수록 더 크게 보여요.</p>
+      <div id="word-cloud" class="wordcloud-box"></div>
+    </section>
+  </div>
+
+  <div id="toast">✅ 제출 완료!</div>
+
+  <!-- ✅ 감정 예시 팝업(모달) -->
+  <div id="emotion-modal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" id="close-emotions"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">감정 예시</h3>
+        <button class="modal-close" id="close-emotions-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-sub">아래 단어들 중에서 오늘 느낀 감정을 키워드에 적어보세요.</p>
+        <div class="emotion-grid" id="emotion-list">
+          <span class="emotion-chip">즐거움</span>
+          <span class="emotion-chip">설렘</span>
+          <span class="emotion-chip">뿌듯함</span>
+          <span class="emotion-chip">자신감</span>
+          <span class="emotion-chip">열정</span>
+          <span class="emotion-chip">활력넘침</span>
+          <span class="emotion-chip">만족스러움</span>
+          <span class="emotion-chip">두근거림</span>
+          <span class="emotion-chip">불편함</span>
+          <span class="emotion-chip">답답함</span>
+          <span class="emotion-chip">서운함</span>
+          <span class="emotion-chip">당황스러움</span>
+          <span class="emotion-chip">짜증남</span>
+          <span class="emotion-chip">분노</span>
+          <span class="emotion-chip">평온함</span>
+          <span class="emotion-chip">무기력</span>
+          <span class="emotion-chip">지루함</span>
+          <span class="emotion-chip">찝찝함</span>
+        </div>
+        <p class="modal-tip">팁: 키워드는 여러 개 적어도 돼요. (예: “무기력 피곤함”)</p>
+      </div>
+
+      <div class="modal-footer">
+        <button id="use-emotions" class="secondary" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 워드클라우드 라이브러리 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wordcloud2.js/1.1.2/wordcloud2.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
